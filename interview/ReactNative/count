@@ -1,0 +1,54 @@
+import React,{useState} from 'react';
+import {View,Text,TouchableOpacity,StyleSheet} from 'react-native';
+
+function index(){
+  const [count,setCount]=useState(0);
+
+  return(
+    <>
+    <View style={styles.container}>
+    <Text style={styles.title}>Welcome to React Native </Text>
+    <Text style={styles.numbercount}>{count}</Text>
+    <TouchableOpacity style={styles.tap} onPress={() => setCount(count+1)}>
+    <Text style={styles.btntitle}>Tap me</Text>
+    </TouchableOpacity>
+    <TouchableOpacity style={styles.tap} onPress={() => setCount(count-1)}>
+    <Text style={styles.btntitle}>reduce me</Text>
+    </TouchableOpacity>
+    </View>
+    </>
+  )
+}
+
+const styles = StyleSheet.create({
+  container:{
+    alignItems:'center',
+    justifyContent:'center',
+    flex:1,
+    backgroundColor:'#000',
+    gap:20,
+
+  },
+  btntitle:{
+    color:'#000',
+    fontSize: 36,
+    fontWeight:'bold',
+  },
+  numbercount:{
+    color:'#fff',
+    fontSize: 36,
+    fontWeight:'bold',
+  },
+  title:{
+    color:'#fff',
+    fontSize: 36,
+    fontWeight:'bold',
+  },
+  tap:{
+    backgroundColor:'#fff',
+    paddingVertical:12,
+    paddingHorizontal:24,
+    borderRadius:8
+  }
+});
+export default index;
